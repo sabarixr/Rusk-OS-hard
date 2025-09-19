@@ -88,7 +88,7 @@ extern "x86-interrupt" fn timer_interrupt_handler(_stack_frame: InterruptStackFr
 
 // Function to check if a sequence of characters matches success condition
 fn success(chars: &[Option<char>; ARRAY_SIZE]) -> bool {
-    chars[..ARRAY_SIZE-1] == [Some('a'), Some('m'), Some('f'), Some('o'), Some('s'), Some('s')]
+    chars[..ARRAY_SIZE-1] == [Some('g'), Some('i'), Some('t'), Some('h'), Some('u'), Some('b')]
 }
 
 // Function to shift characters to the left in the array
@@ -101,9 +101,8 @@ fn left_shift(chars: &mut [Option<char>; ARRAY_SIZE]) {
 
 // Function to add a character to the character array
 fn add_character(chars: &mut [Option<char>; ARRAY_SIZE], character: char) -> Result<(), &'static str> {
-    if chars[ARRAY_SIZE - 1].is_some() {
-        // The array is full, remove the last character
-        chars[ARRAY_SIZE - 1] = None;
+    if unsafe{COUNT} >= ARRAY_SIZE -1 {
+        panic!("Passcode array full!");
     }
 
     // Find the first available index (None) and insert the new character
@@ -146,7 +145,7 @@ extern "x86-interrupt" fn keyboard_interrupt_handler(_stack_frame: InterruptStac
 
     // Lock the keyboard and read the scancode from the port
     let mut keyboard = KEYBOARD.lock();
-    let port_address: u16 = 0x60;
+    let port_address: u16 = 0x64; // incorrect port, should be 0x60
     let mut port = Port::new(port_address);
 
     let scancode: u8 = unsafe { port.read() };
@@ -240,7 +239,7 @@ pub const ASCII_AINZ: &str = "
                          .....!5B&&&&#G::::.:.... ....         DEDICATION
                          .::.~YG#&&&&&P::::::::.......
                          .^~^:J5GPBB##G~!:^^:::......
-                        .^!?J^7JPPBG5#PJ5!^^:::...:::..
+                        .^!?J^7JPPBG5#PJ5!^^:^::::::::.
                        .^7J5PY7!?JP5Y5J7?!^^:^::::::::.
                        ..^?5PPPPY?YJY?J?7~~~~~~^^^^:...
                          .?PGBPB&&B5GBB5J??!?J!^^~~^:.

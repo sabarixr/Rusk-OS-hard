@@ -58,7 +58,7 @@ struct ScreenChar {
 }
 
 /// The height of the text buffer (normally 25 lines).
-const BUFFER_HEIGHT: usize = 25;
+const BUFFER_HEIGHT: usize = 5;
 /// The width of the text buffer (normally 80 columns).
 const BUFFER_WIDTH: usize = 80;
 
